@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_open_settings_webpush" model="ir.actions.act_window">
+        <field name="name">Web Push Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'web_push_notify'}</field>
+    </record>
+
+    <menuitem id="menu_web_push_root" 
+              name="Web Push" 
+              sequence="60" 
+              groups="base.group_user"
+              web_icon="web_push_notify,static/description/icon.png"/>
+
+    <menuitem id="menu_web_push_send" 
+              name="Send Manual Call" 
+              parent="menu_web_push_root"
+              action="action_web_push_send_wizard" 
+              sequence="10" 
+              groups="base.group_user"/>
+
+    <menuitem id="menu_web_push_manual" 
+              name="Manual Calls" 
+              parent="menu_web_push_root"
+              action="action_web_push_alert_manual" 
+              sequence="20" 
+              groups="base.group_user"/>
+
+    <menuitem id="menu_web_push_scheduled" 
+              name="Scheduled Notifications" 
+              parent="menu_web_push_root"
+              action="action_web_push_alert_scheduled" 
+              sequence="30" 
+              groups="base.group_user"/>
+
+    <menuitem id="menu_web_push_automation" 
+              name="Automation" 
+              parent="menu_web_push_root" 
+              sequence="35" 
+              groups="base.group_system"/>
+
+    <menuitem id="menu_notification_rules" 
+              name="Scheduler Rules" 
+              parent="menu_web_push_automation" 
+              action="action_notification_rule" 
+              sequence="1"/>
+
+    <menuitem id="menu_notification_logs" 
+              name="Execution Logs" 
+              parent="menu_web_push_automation" 
+              action="action_notification_log" 
+              sequence="2"/>
+    <menuitem id="menu_web_push_subs" 
+              name="Subscriptions" 
+              parent="menu_web_push_root"
+              action="action_web_push_subscription" 
+              sequence="40" 
+              groups="base.group_system"/>
+
+    <menuitem id="menu_web_push_settings" 
+              name="Settings" 
+              parent="menu_web_push_root"
+              action="action_open_settings_webpush" 
+              sequence="50" 
+              groups="base.group_system"/>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_notification_log_list" model="ir.ui.view">
+        <field name="name">notification.log.list</field>
+        <field name="model">notification.log</field>
+        <field name="arch" type="xml">
+            <list string="Riwayat Pengiriman Notifikasi" 
+                  create="0" edit="0" delete="0" 
+                  decoration-danger="status == 'failed'"
+                  decoration-muted="status == 'canceled'"
+                  sample="1">
+                <field name="create_date" string="Waktu Kirim" widget="datetime"/>
+                <field name="rule_id" optional="show"/>
+                <field name="res_model" groups="base.group_no_one" optional="hide"/>
+                <field name="res_id" groups="base.group_no_one" optional="hide"/>
+                <field name="record_name" string="Dokumen Referensi"/>
+                <field name="message_sent" string="Isi Pesan" class="text-truncate"/>
+                <field name="status" widget="badge" 
+                       decoration-success="status == 'sent'"
+                       decoration-danger="status == 'failed'"
+                       decoration-warning="status == 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_notification_log" model="ir.actions.act_window">
+        <field name="name">Riwayat Notifikasi</field>
+        <field name="res_model">notification.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada log notifikasi.
+            </p>
+            <p>
+                Semua pesan otomatis yang dikirim melalui WhatsApp gateway atau sistem push notification akan tercatat di sini untuk keperluan audit.
+            </p>
+        </field>
+    </record>
+</odoo>

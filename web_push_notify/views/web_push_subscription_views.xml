@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_web_push_subscription_list" model="ir.ui.view">
+            <field name="name">web.push.subscription.list</field>
+            <field name="model">web.push.subscription</field>
+            <field name="arch" type="xml">
+                <list string="Web Push Subscriptions" decoration-muted="not active" sample="1">
+                    <field name="user_id" widget="many2one_avatar_user"/>
+                    <field name="browser" widget="badge" decoration-info="browser in ('chrome', 'edge')" decoration-warning="browser == 'firefox'"/>
+                    <field name="last_seen" widget="remaining_days"/>
+                    <field name="endpoint" optional="hide" class="text-truncate"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_web_push_subscription_form" model="ir.ui.view">
+            <field name="name">web.push.subscription.form</field>
+            <field name="model">web.push.subscription</field>
+            <field name="arch" type="xml">
+                <form string="Web Push Subscription" create="false">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                        </div>
+                        <div class="oe_title">
+                            <label for="user_id" string="Pemilik Perangkat"/>
+                            <h1><field name="user_id" readonly="1" options="{'no_open': True}"/></h1>
+                        </div>
+                        <group>
+                            <group string="Identitas Browser">
+                                <field name="browser" readonly="1"/>
+                                <field name="last_seen" readonly="1"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </group>
+                            <group string="Informasi Sistem">
+                                <field name="user_agent" readonly="1" class="text-break"/>
+                            </group>
+                        </group>
+                        
+                        
+                        
+                        <notebook>
+                            <page string="Detail Endpoint (Kunci Enkripsi)" name="endpoint_details">
+                                <group>
+                                    <field name="endpoint" readonly="1" widget="url"/>
+                                    <field name="p256dh" readonly="1" groups="base.group_no_one"/>
+                                    <field name="auth" readonly="1" groups="base.group_no_one"/>
+                                </group>
+                                <div class="alert alert-warning mt-3" role="alert">
+                                    <i class="fa fa-warning me-2"/> 
+                                    Data ini dihasilkan secara otomatis oleh browser. Jangan mengubah nilai ini secara manual karena akan menyebabkan kegagalan pengiriman notifikasi.
+                                </div>
+                            </page>
+                        </notebook>
+
+                        <div class="mt-4 p-3 bg-light border rounded">
+                            <h5 class="fw-bold"><i class="fa fa-info-circle me-2"/>Cara Aktifkan di Browser</h5>
+                            <p class="text-muted mb-0">
+                                Minta user untuk klik menu profil mereka di pojok kanan atas, lalu pilih <b>"Enable Notifications"</b>. 
+                                Browser akan menampilkan permintaan izin (Allow/Block). Setelah diizinkan, perangkat akan terdaftar secara otomatis di sini.
+                            </p>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_web_push_subscription" model="ir.actions.act_window">
+            <field name="name">Daftar Langganan Browser</field>
+            <field name="res_model">web.push.subscription</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Belum ada browser yang terdaftar.
+                </p>
+                <p>
+                    User harus memberikan izin notifikasi melalui browser mereka agar bisa menerima panggilan antrian secara real-time.
+                </p>
+            </help>
+        </record>
+
+    </data>
+</odoo>

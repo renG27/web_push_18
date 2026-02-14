@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_web_push_alert_user,web.push.alert user,model_web_push_alert,base.group_user,1,1,1,1
+access_web_push_subscription_user,web.push.subscription user,model_web_push_subscription,base.group_user,1,0,0,0
+access_web_push_subscription_admin,web.push.subscription admin,model_web_push_subscription,base.group_system,1,1,1,1
+access_web_push_send_wizard,web.push.send.wizard,model_web_push_send_wizard,base.group_user,1,1,1,1
+access_notification_rule_manager,notification.rule.manager,model_notification_rule,base.group_system,1,1,1,1
+access_notification_rule_user,notification.rule.user,model_notification_rule,base.group_user,1,0,0,0
+access_notification_log_manager,notification.log.manager,model_notification_log,base.group_system,1,1,1,1
+access_notification_log_user,notification.log.user,model_notification_log,base.group_user,1,0,0,0

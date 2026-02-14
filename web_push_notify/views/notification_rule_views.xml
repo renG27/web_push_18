@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_notification_rule_form" model="ir.ui.view">
+        <field name="name">notification.rule.form</field>
+        <field name="model">notification.rule</field>
+        <field name="arch" type="xml">
+            <form string="Aturan Notifikasi">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Contoh: Reminder H-1 Vaksin"/></h1>
+                    </div>
+                    <group>
+                        <group string="Target Data">
+                            <field name="model_id" options="{'no_create': True}"/>
+                            <field name="date_field_id" 
+                                   domain="[('model_id', '=', model_id), ('ttype', 'in', ['date', 'datetime'])]"
+                                   options="{'no_create': True}"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="domain_filter" widget="domain" options="{'model': 'model_name'}"/>
+                        </group>
+                        <group string="Jadwal (Timing)">
+                            <field name="trigger_type" widget="radio" options="{'horizontal': true}"/>
+                            
+                            <label for="offset_amount" string="Jarak Waktu"/>
+                            <div class="o_row">
+                                <field name="offset_amount" class="oe_inline"/>
+                                <field name="offset_unit" class="oe_inline"/>
+                                <field name="offset_direction" class="oe_inline"/>
+                            </div>
+
+                            <field name="fixed_hour" widget="float_time" 
+                                   invisible="trigger_type != 'fixed'" 
+                                   required="trigger_type == 'fixed'"/>
+                                   
+                            <div class="alert alert-info py-2 mt-2" invisible="trigger_type != 'fixed'">
+                                <i class="fa fa-info-circle me-1"/> Sistem akan mengecek kriteria ini secara otomatis pada jam yang ditentukan.
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Konten Pesan">
+                        <field name="title" placeholder="Subjek Notifikasi (untuk Push/Email)"/>
+                        <field name="message_template" widget="text" 
+                               placeholder="Halo {name}, jadwal Anda tanggal {date_visit}..."/>
+                        <div class="text-muted small mt-1">
+                            <i class="fa fa-code me-1"/> Gunakan format <b>{nama_field}</b> untuk menyisipkan data dinamis dari sistem.
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_notification_rule_list" model="ir.ui.view">
+        <field name="name">notification.rule.list</field>
+        <field name="model">notification.rule</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Aturan" decoration-muted="not active" sample="1">
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="trigger_type" widget="badge" decoration-info="trigger_type == 'fixed'"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_notification_rule" model="ir.actions.act_window">
+        <field name="name">Aturan Notifikasi Otomatis</field>
+        <field name="res_model">notification.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Buat aturan notifikasi pertama Anda!
+            </p>
+            <p>
+                Atur pengiriman pesan otomatis (WhatsApp/Email/Push) berdasarkan kriteria tertentu seperti H-1 jadwal kontrol atau ucapan terima kasih setelah kunjungan.
+            </p>
+        </field>
+    </record>
+</odoo>

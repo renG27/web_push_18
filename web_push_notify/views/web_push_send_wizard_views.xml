@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_web_push_send_wizard_form" model="ir.ui.view">
+            <field name="name">web.push.send.wizard.form</field>
+            <field name="model">web.push.send.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Kirim Panggilan / Web Push">
+                    <sheet>
+                        <div class="alert alert-info" role="alert">
+                            <i class="fa fa-paper-plane me-2"/>
+                            Gunakan wizard ini untuk mengirimkan notifikasi instan ke peramban (browser) staf atau dokter.
+                        </div>
+
+                        <group>
+                            <group string="Konfigurasi Target">
+                                <field name="user_ids" 
+                                       widget="many2many_tags" 
+                                       required="1"
+                                       options="{'no_create': True, 'no_open': True}"
+                                       placeholder="Pilih Staf/Dokter..."/>
+                                <field name="url" placeholder="/my/queues" help="Halaman yang akan terbuka saat diklik."/>
+                            </group>
+                            <group string="Pengaturan Pengulangan">
+                                <field name="repeat_enabled" widget="boolean_toggle"/>
+                                <field name="repeat_interval_minutes" 
+                                       invisible="not repeat_enabled" 
+                                       required="repeat_enabled"
+                                       class="w-50"/>
+                                <field name="repeat_max" 
+                                       invisible="not repeat_enabled" 
+                                       required="repeat_enabled"
+                                       class="w-50"/>
+                            </group>
+                        </group>
+
+                        <group string="Konten Notifikasi">
+                            <field name="title" placeholder="Contoh: PANGGILAN ADMIN"/>
+                            <field name="body" widget="text" placeholder="Isi pesan panggilan..."/>
+                        </group>
+
+                        <div class="alert alert-warning mt-3" invisible="not user_ids">
+                            <strong>Estimasi:</strong> Notifikasi akan dikirim ke <t t-esc="len(user_ids)"/> user terpilih.
+                        </div>
+                    </sheet>
+
+                    <footer>
+                        <button string="Kirim Sekarang" type="object" name="action_send" 
+                                class="btn-primary" icon="fa-send"
+                                confirm="Kirim notifikasi panggilan sekarang?"/>
+                        <button string="Batal" special="cancel" class="btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_web_push_send_wizard" model="ir.actions.act_window">
+            <field name="name">Kirim Panggilan Manual</field>
+            <field name="res_model">web.push.send.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

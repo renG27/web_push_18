@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_web_push_alert_list" model="ir.ui.view">
+            <field name="name">web.push.alert.list</field>
+            <field name="model">web.push.alert</field>
+            <field name="arch" type="xml">
+                <list string="Web Push Alerts" 
+                      decoration-muted="state == 'done'" 
+                      decoration-warning="state == 'pending'"
+                      sample="1">
+                    <field name="create_date" string="Dibuat" widget="datetime"/>
+                    <field name="alert_type" widget="badge" decoration-info="alert_type == 'scheduled'"/>
+                    <field name="user_id" widget="many2one_avatar_user"/>
+                    <field name="title" decoration-bf="1"/>
+                    <field name="state" widget="badge" 
+                           decoration-info="state == 'draft'" 
+                           decoration-warning="state == 'pending'" 
+                           decoration-success="state == 'done'"
+                           decoration-danger="state == 'cancel'"/>
+                    <field name="sent_count" string="Sent"/>
+                    <field name="next_send_at" widget="remaining_days" invisible="state == 'done'"/>
+                    <field name="acknowledged" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_web_push_alert_form" model="ir.ui.view">
+            <field name="name">web.push.alert.form</field>
+            <field name="model">web.push.alert</field>
+            <field name="arch" type="xml">
+                <form string="Web Push Alert">
+                    <header>
+                        <button name="action_mark_pending" type="object" string="Aktifkan Antrian" class="btn-primary"
+                                invisible="state != 'draft'"/>
+                        
+                        <button name="action_mark_done" type="object" string="Tandai Selesai" class="btn-secondary"
+                                invisible="state != 'pending'"/>
+                        
+                        <field name="state" widget="statusbar" statusbar_visible="draft,pending,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="title" string="Judul Notifikasi"/>
+                            <h1><field name="title" placeholder="Contoh: Giliran Anda Telah Tiba!"/></h1>
+                        </div>
+                        <group>
+                            <group string="Informasi Dasar">
+                                <field name="alert_type" readonly="state != 'draft'"/>
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                                <field name="url" placeholder="/my/queues" widget="url"/>
+                            </group>
+                            <group string="Konten Pesan">
+                                <field name="body" widget="text" placeholder="Isi pesan notifikasi..."/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Penjadwalan" name="scheduling" invisible="alert_type != 'scheduled'">
+                                <group>
+                                    <group>
+                                        <field name="scheduled_at"/>
+                                    </group>
+                                    <group>
+                                        <field name="h_minus_1_enabled" widget="boolean_toggle"/>
+                                        <field name="h_minus_1_at" invisible="not h_minus_1_enabled" required="h_minus_1_enabled"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Pengulangan (Auto-Retry)" name="repeat">
+                                <group>
+                                    <group>
+                                        <field name="repeat_enabled" widget="boolean_toggle"/>
+                                    </group>
+                                    <group invisible="not repeat_enabled">
+                                        <field name="repeat_interval_minutes"/>
+                                        <field name="repeat_max"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Status Pengiriman (Runtime)" name="runtime">
+                                <group>
+                                    <field name="next_send_at" readonly="1"/>
+                                    <field name="sent_count" readonly="1"/>
+                                    <field name="acknowledged" readonly="1" widget="boolean_toggle"/>
+                                    <field name="acknowledged_at" readonly="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_web_push_alert_manual" model="ir.actions.act_window">
+            <field name="name">Panggilan Manual</field>
+            <field name="res_model">web.push.alert</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('alert_type','=','manual')]</field>
+            <field name="context">{'default_alert_type':'manual'}</field>
+        </group>
+
+        <record id="action_web_push_alert_scheduled" model="ir.actions.act_window">
+            <field name="name">Notifikasi Terjadwal</field>
+            <field name="res_model">web.push.alert</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('alert_type','=','scheduled')]</field>
+            <field name="context">{'default_alert_type':'scheduled', 'default_repeat_enabled': False}</field>
+        </record>
+
+    </data>
+</odoo>

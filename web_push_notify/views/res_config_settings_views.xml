@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_webpush" model="ir.ui.view">
+        <field name="name">res.config.settings.webpush</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Web Push" string="Web Push" name="web_push_notify">
+                    
+                    <block title="Keamanan VAPID" name="vapid_keys">
+                        <setting help="Wajib untuk Web Push. Isi manual atau klik Generate untuk membuat kunci baru.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="webpush_vapid_subject" class="col-lg-3 o_light_label"/>
+                                    <field name="webpush_vapid_subject" placeholder="mailto:admin@example.com"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="webpush_vapid_public_key" class="col-lg-3 o_light_label"/>
+                                    <field name="webpush_vapid_public_key" placeholder="VAPID Public Key"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="webpush_vapid_private_key" class="col-lg-3 o_light_label"/>
+                                    <field name="webpush_vapid_private_key" password="True" placeholder="VAPID Private Key"/>
+                                </div>
+                                <div class="mt16">
+                                    <button type="object" name="action_generate_vapid" 
+                                            string="Generate New Keys" 
+                                            class="btn-secondary" 
+                                            confirm="Kunci lama akan diganti. Subscriber lama mungkin tidak bisa menerima notifikasi lagi. Lanjutkan?"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Konfigurasi Panggilan Manual" name="manual_call_settings">
+                        <setting title="Default: Manual Call" help="Pengaturan pengulangan untuk wizard panggilan manual.">
+                            <field name="webpush_manual_repeat_enabled" widget="boolean_toggle"/>
+                            <div class="content-group" invisible="not webpush_manual_repeat_enabled">
+                                <div class="row mt16">
+                                    <label for="webpush_manual_repeat_interval" class="col-lg-4 o_light_label"/>
+                                    <field name="webpush_manual_repeat_interval" class="w-25"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="webpush_manual_repeat_max" class="col-lg-4 o_light_label"/>
+                                    <field name="webpush_manual_repeat_max" class="w-25"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Konfigurasi Notifikasi Terjadwal" name="scheduled_settings">
+                        <setting title="Default: Scheduled" help="Pengaturan pengulangan untuk notifikasi otomatis.">
+                            <field name="webpush_scheduled_repeat_enabled" widget="boolean_toggle"/>
+                            <div class="content-group" invisible="not webpush_scheduled_repeat_enabled">
+                                <div class="row mt16">
+                                    <label for="webpush_scheduled_repeat_interval" class="col-lg-4 o_light_label"/>
+                                    <field name="webpush_scheduled_repeat_interval" class="w-25"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="webpush_scheduled_repeat_max" class="col-lg-4 o_light_label"/>
+                                    <field name="webpush_scheduled_repeat_max" class="w-25"/>
+                                </div>
+                            </div>
+                        </setting>
+                        
+                        <setting title="H-1 Defaults" help="Otomatis aktifkan pengingat H-1 saat membuat jadwal baru.">
+                            <field name="webpush_hminus1_enabled" widget="boolean_toggle"/>
+                            <div class="content-group" invisible="not webpush_hminus1_enabled">
+                                <div class="row mt16">
+                                    <field name="webpush_hminus1_same_time"/>
+                                    <label for="webpush_hminus1_same_time" class="ms-2"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
